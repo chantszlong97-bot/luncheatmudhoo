@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>打工仔午餐食咩好｜屯門五大商場救星</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --surface: #ffffff;
+      --surface-alt: #fff3dc;
+      --primary: #ff6b2c;
+      --primary-dark: #d94e14;
+      --secondary: #1e293b;
+      --accent: #facc15;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5d5bc;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 6px 18px rgba(31, 41, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* 頂部標題區 */
+    header {
+      background: linear-gradient(135deg, #ff7b39, #ffb347);
+      color: #1f160d;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 2px solid #1f2937;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2b1d0e;
+    }
+
+    /* 篩選卡片區 */
+    .filter-panel {
+      background: var(--surface);
+      border: 2px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      margin-bottom: 16px;
+    }
+
+    .filter-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .group-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--secondary);
+    }
+
+    .group-hint {
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    /* 大按鈕藥丸選單（支援多選，手機好撳） */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      min-height: 42px;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .chip-btn:focus-visible,
+    select:focus-visible,
+    .action-btn:focus-visible,
+    .modal-close:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 下拉選單格線 */
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .select-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--secondary);
+    }
+
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    select:hover {
+      border-color: var(--primary);
+    }
+
+    /* 主要操作列 */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-btn {
+      min-height: 52px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 2px solid var(--secondary);
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-random {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--secondary);
+    }
+
+    .btn-random:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: var(--secondary);
+      box-shadow: 0 4px 0 var(--secondary);
+    }
+
+    .btn-reset:hover {
+      background: #e5e7eb;
+    }
+
+    /* 隨機抽籤頁面置頂結果區 */
+    .lucky-box {
+      display: none;
+      background: #fef9c3;
+      border: 3px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 0 var(--secondary);
+      animation: popIn 0.22s ease-out;
+    }
+
+    .lucky-box.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(-6px) scale(0.98); opacity: 0.4; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .lucky-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .lucky-badge {
+      background: var(--secondary);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lucky-msg {
+      margin: 0 0 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #713f12;
+    }
+
+    /* 彈出視窗 Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #fef9c3;
+      border: 3px solid var(--secondary);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 10px 0 var(--secondary);
+      animation: popIn 0.2s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      background: #fff;
+      border: 2px solid var(--secondary);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* 結果統計列 */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 2px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .count-pill {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    /* 結果卡片網格：手機單欄，桌面兩欄 */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+    }
+
+    .card.is-picked {
+      border: 3px solid var(--primary);
+      background: #fff8f1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--secondary);
+    }
+
+    .price-tag {
+      flex-shrink: 0;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .address-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .address-mall {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .address-detail {
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .badge-mall {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge-cuisine {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .badge-yes {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-no {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .badge-tag {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .card-note {
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 2px dashed var(--secondary);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍱 打工仔午餐食咩好</h1>
+      <p class="subtitle">放飯得嗰一個鐘，唔好再為「食咩好」開會啦！限死屯門五大商場，一撳即決。</p>
+    </header>
+
+    <main>
+      <!-- 篩選區 -->
+      <section class="filter-panel" aria-label="午餐篩選條件">
+        <div class="filter-group">
+          <span class="group-label" id="mall-label">1. 邊個商場？<span class="group-hint">（可多選，預設全部）</span></span>
+          <div class="chip-group" role="group" aria-labelledby="mall-label" id="mallChips"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="group-label" id="cuisine-label">2. 想食咩菜式？<span class="group-hint">（可多選，預設全部）</span></span>
+          <div class="chip-group" role="group" aria-labelledby="cuisine-label" id="cuisineChips"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="group-label" id="budget-label">3. 荷包預算（每位）<span class="group-hint">（可多選）</span></span>
+          <div class="chip-group" role="group" aria-labelledby="budget-label" id="budgetChips"></div>
+        </div>
+
+        <div class="select-grid">
+          <div class="field">
+            <label for="lunchSetSelect">4. 午市套餐</label>
+            <select id="lunchSetSelect">
+              <option value="all">全部（有冇都照睇）</option>
+              <option value="yes">只顯示有午市套餐</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="diningModeSelect">5. 用餐方式</label>
+            <select id="diningModeSelect">
+              <option value="all">全部（堂食／外賣都得）</option>
+              <option value="dineIn">堂食（想坐低嘆冷氣）</option>
+              <option value="takeaway">外賣自取（返公司慢慢食）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sortSelect">6. 排序方式</label>
+            <select id="sortSelect">
+              <option value="random">隨機排位</option>
+              <option value="priceAsc">價格由低至高（慳錢mode）</option>
+              <option value="priceDesc">價格由高至低（出糧mode）</option>
+              <option value="mall">按商場排列</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="action-btn btn-random" id="randomBtn">🎲 隨機抽一間</button>
+          <button type="button" class="action-btn btn-reset" id="resetBtn">🔄 重設篩選</button>
+        </div>
+      </section>
+
+      <!-- 隨機抽籤固定提示區 -->
+      <section class="lucky-box" id="luckyBox" aria-live="polite">
+        <div class="lucky-header">
+          <span class="lucky-badge">🎯 今日天選午餐</span>
+          <button type="button" class="chip-btn" id="rerollBtn" style="padding: 6px 12px; min-height: 34px;">唔啱心水？再抽！</button>
+        </div>
+        <p class="lucky-msg" id="luckyMsg"></p>
+        <div id="luckyCardSlot"></div>
+      </section>
+
+      <!-- 結果數量列 -->
+      <div class="status-bar" aria-live="polite">
+        <span class="count-pill" id="resultCount">載入中...</span>
+        <span style="font-size: 0.85rem; color: var(--muted);">提示：未標註實價者均為估算參考（價錢待核實）</span>
+      </div>
+
+      <!-- 食肆列表 -->
+      <section class="results-grid" id="resultsGrid" aria-label="符合條件的食肆列表"></section>
+    </main>
+
+    <footer>
+      純前端本地運行・零追蹤零收集資料・專治打工仔午餐選擇困難症
+    </footer>
+  </div>
+
+  <!-- 抽籤結果彈出視窗 -->
+  <div class="modal-backdrop" id="luckyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <span class="lucky-badge" id="modalTitle">🎯 今日天選午餐</span>
+        <button type="button" class="modal-close" id="closeModalBtn">✕ 關閉</button>
+      </div>
+      <p class="lucky-msg" id="modalMsg"></p>
+      <div id="modalCardSlot"></div>
+      <div class="modal-actions" id="modalActions">
+        <button type="button" class="action-btn btn-random" id="modalRerollBtn" style="min-height: 46px; font-size: 0.98rem;">🎲 唔啱心水？再抽</button>
+        <button type="button" class="action-btn btn-reset" id="modalOkBtn" style="min-height: 46px; font-size: 0.98rem;">👍 就食呢間！</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       【硬性範圍設定】只允許以下 5 個指定商場，嚴禁增加第 6 個商場！
+       ===================================================================== */
+    const ALLOWED_MALLS = [
+      "屯門時代廣場",
+      "錦薈坊",
+      "華都廣場",
+      "屯門市廣場",
+      "愛定商場"
+    ];
+
+    const MALL_DEFAULT_ADDRESS = {
+      "屯門時代廣場": "新界屯門屯合街2號 屯門時代廣場",
+      "錦薈坊": "新界屯門屯隆街1號 錦薈坊",
+      "華都廣場": "新界屯門屯利街1號 華都廣場（華都商場）",
+      "屯門市廣場": "新界屯門屯順街1號 屯門市廣場",
+      "愛定商場": "新界屯門鄉事會路2A號 愛定商場（H.A.N.D.S）"
+    };
+
+    const CUISINE_OPTIONS = [
+      "中菜", "日韓", "西式", "東南亞", "快餐", "粉麵", "素食", "咖啡", "甜品", "其他"
+    ];
+
+    const BUDGET_OPTIONS = [
+      { id: "under50", label: "$50 以下", match: (p) => p < 50 },
+      { id: "51to80", label: "$51–$80", match: (p) => p >= 51 && p <= 80 },
+      { id: "81to120", label: "$81–$120", match: (p) => p >= 81 && p <= 120 },
+      { id: "over120", label: "$120 以上", match: (p) => p > 120 }
+    ];
+
+    /* =====================================================================
+       【食肆資料庫】已按用戶提供之屯門五大商場餐廳名單整理
+       - priceVerified: true 代表名單明確列出人均價錢；false 代表預設估算（待核實）
+       ===================================================================== */
+    const restaurants = [
+      /* ==================== 1. 錦薈坊（K-Point） ==================== */
+      {
+        name: "摩斯漢堡 (錦薈坊店)",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊 2樓",
+        floor: "2 樓",
+        cuisine: "快餐",
+        price: 55,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["漢堡包", "快靚正"],
+        note: "漢堡包餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "一粥麵 (錦薈坊店)",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊 2樓",
+        floor: "2 樓",
+        cuisine: "粉麵",
+        price: 48,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["粥麵", "極速出餐"],
+        note: "粥餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "咖吔 (屯門店)",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊 3樓",
+        floor: "3 樓",
+        cuisine: "東南亞",
+        price: 75,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["新加坡菜", "開胃醒神"],
+        note: "新加坡餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "沙嗲王 (錦薈坊)",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊 2樓 201A號舖",
+        floor: "2 樓 201A 號舖",
+        cuisine: "東南亞",
+        price: 72,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["白咖哩", "午市套餐"],
+        note: "東南亞風味餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Delifrance Bistro",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "西式",
+        price: 78,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["法式西餐", "輕食"],
+        note: "法式／西式餐廳，OpenRice 提及位於錦薈坊（價錢待核實）"
+      },
+      {
+        name: "八方雲集 (錦薈坊)",
+        mall: "錦薈坊",
+        address: "新界屯門屯隆街1號 錦薈坊（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "中菜",
+        price: 48,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["鍋貼水餃", "月底救星"],
+        note: "點心及餃子餐廳（Google 地圖用戶評論提及，鋪號及價錢待核實）"
+      },
+
+      /* ==================== 2. 屯門市廣場 ==================== */
+      {
+        name: "台北食堂",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 2樓 2183號舖",
+        floor: "1 期 2 樓 2183 號舖",
+        cuisine: "中菜",
+        price: 75,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["台灣菜", "牛肉麵"],
+        note: "台灣菜（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "b.o.t.h Eatery",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 3樓 3227-3228號舖",
+        floor: "1 期 3 樓 3227-3228 號舖",
+        cuisine: "西式",
+        price: 110,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["西式咖啡店", "坐得舒服"],
+        note: "西式／咖啡店（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Terrace in seaside",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期（鋪號待核實）",
+        floor: "1 期（鋪號待核實）",
+        cuisine: "日韓",
+        price: 115,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["韓系西式", "打卡之選"],
+        note: "韓系／西式料理（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Comebuytea",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 3樓 3202-3203號舖",
+        floor: "1 期 3 樓 3202-3203 號舖",
+        cuisine: "咖啡",
+        price: 42,
+        priceVerified: false,
+        lunchSet: false,
+        dineIn: true,
+        takeaway: true,
+        tags: ["台式飲品", "續命茶飲"],
+        note: "台式飲品店（價錢待核實）"
+      },
+      {
+        name: "鮨千寿",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "日韓",
+        price: 250,
+        priceVerified: true,
+        priceText: "人均 $201-400",
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["壽司刺身", "出糧豪食"],
+        note: "日本菜／壽司／刺身（OpenRice 標示人均 $201-400）"
+      },
+      {
+        name: "Beerliner German Bar & Restaurant",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "西式",
+        price: 135,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["德國菜", "同事聚餐"],
+        note: "德國菜餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "稻成",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 2樓 2162號舖",
+        floor: "1 期 2 樓 2162 號舖",
+        cuisine: "中菜",
+        price: 95,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["中菜", "1期2樓"],
+        note: "中菜食肆（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "金鳳大餐廳",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 G樓 G076號舖",
+        floor: "1 期 G 樓 G076 號舖",
+        cuisine: "西式",
+        price: 98,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式扒房", "鐵板餐"],
+        note: "港式扒房（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "御滿屋日本料理",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期（樓層／鋪號待核實）",
+        floor: "1 期（樓層／鋪號待核實）",
+        cuisine: "日韓",
+        price: 180,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["日本料理放題", "大胃王"],
+        note: "日本料理放題（價錢及午市時段資料待核實）"
+      },
+      {
+        name: "鳥貴族",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 1樓 1108-1111號舖",
+        floor: "1 期 1 樓 1108-1111 號舖",
+        cuisine: "日韓",
+        price: 110,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["日式居酒屋", "串燒"],
+        note: "日式居酒屋（午市營業及價錢資料待核實）"
+      },
+      {
+        name: "&You",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 3樓 3212號舖",
+        floor: "1 期 3 樓 3212 號舖",
+        cuisine: "西式",
+        price: 95,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["1期3樓", "Cafe／西餐"],
+        note: "位於屯門市廣場1期3樓（菜式細項及價錢待核實）"
+      },
+      {
+        name: "California Pizza Kitchen",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 3樓 3218號舖",
+        floor: "1 期 3 樓 3218 號舖",
+        cuisine: "西式",
+        price: 115,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["美式薄餅", "意粉"],
+        note: "美式／意式薄餅餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "炑八",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場二期（樓層／鋪號待核實）",
+        floor: "二期（樓層／鋪號待核實）",
+        cuisine: "日韓",
+        price: 130,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["韓式燒烤", "二期"],
+        note: "韓式燒烤，位於市廣場二期（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "佐賀燒肉谷 (屯門市廣場店)",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場 3樓",
+        floor: "3 樓",
+        cuisine: "日韓",
+        price: 150,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: false,
+        tags: ["日式燒肉", "食肉獸"],
+        note: "日式燒肉（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Beans",
+        mall: "屯門市廣場",
+        address: "新界屯門屯順街1號 屯門市廣場1期 地下高層 UG 042-043 & 045舖",
+        floor: "1 期地下高層 UG 042-043 & 045 舖",
+        cuisine: "咖啡",
+        price: 95,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["咖啡店", "西式輕食"],
+        note: "人氣咖啡店／西式輕食（價錢及午市套餐資料待核實）"
+      },
+
+      /* ==================== 3. 屯門時代廣場 ==================== */
+      {
+        name: "稻香 (屯門時代廣場南翼)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場南翼 L2樓 25號舖",
+        floor: "南翼 L2 樓 25 號舖",
+        cuisine: "中菜",
+        price: 75,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["粵菜點心", "飲茶"],
+        note: "粵菜／點心（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "太興 (屯門時代廣場南翼)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場南翼 1樓 16及17A號舖",
+        floor: "南翼 1 樓 16 及 17A 號舖",
+        cuisine: "快餐",
+        price: 65,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式茶餐廳", "燒味"],
+        note: "港式茶餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Ruby Tuesday (屯門時代廣場北翼)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場北翼 L1樓 39-40號舖",
+        floor: "北翼 L1 樓 39-40 號舖",
+        cuisine: "西式",
+        price: 135,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["美式餐廳", "漢堡牛扒"],
+        note: "美式餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "堅信號上海生煎皇 (時代廣場)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "中菜",
+        price: 55,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["滬菜包點", "生煎包"],
+        note: "滬菜／中式包點，OpenRice 食評提及位於時代廣場（價錢待核實）"
+      },
+      {
+        name: "元気寿司 (屯門時代廣場)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場 2樓",
+        floor: "2 樓",
+        cuisine: "日韓",
+        price: 85,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["迴轉壽司", "一個人食"],
+        note: "壽司店（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "大快活 (屯門時代廣場店)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場 3樓",
+        floor: "3 樓",
+        cuisine: "快餐",
+        price: 46,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式快餐", "月底救星"],
+        note: "港式快餐（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Gatten Sushi (Tuen Mun)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "日韓",
+        price: 110,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["日式壽司", "刺身"],
+        note: "壽司餐館（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "春嬌 CHUN GIU (屯門)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "東南亞",
+        price: 72,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["越南風味", "湯河撈檬"],
+        note: "越南風味餐館（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "牛奶冰室 (Milk Cafe)",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "快餐",
+        price: 58,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["冰室茶餐廳", "常餐碟頭飯"],
+        note: "冰室／茶餐廳，Google 評分 3.3／5（價錢待核實）"
+      },
+      {
+        name: "意粉狂熱",
+        mall: "屯門時代廣場",
+        address: "新界屯門屯合街2號 屯門時代廣場北翼 2樓 46號舖",
+        floor: "北翼 2 樓 46 號舖",
+        cuisine: "西式",
+        price: 78,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["西餐意粉", "北翼2樓"],
+        note: "西餐（價錢及午市套餐資料待核實）"
+      },
+
+      /* ==================== 4. 華都廣場（華都商場） ==================== */
+      {
+        name: "金泰棧 (華都商場56-58號舖)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 56-58號舖",
+        floor: "1 樓 56-58 號舖",
+        cuisine: "東南亞",
+        price: 115,
+        priceVerified: true,
+        priceText: "人均 $101-200",
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["泰國菜", "1樓56-58號舖"],
+        note: "泰國菜（OpenRice 標示人均 $101-200）"
+      },
+      {
+        name: "金泰棧 (華都商場20-21C號舖)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 20-21C號舖",
+        floor: "1 樓 20-21C 號舖",
+        cuisine: "東南亞",
+        price: 75,
+        priceVerified: true,
+        priceText: "人均 $51-100",
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["泰國菜串燒", "1樓20-21C號舖"],
+        note: "泰國菜／串燒（OpenRice 標示人均 $51-100）"
+      },
+      {
+        name: "小巴黎越南餐廳",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 地下 58號舖",
+        floor: "地下 58 號舖",
+        cuisine: "東南亞",
+        price: 62,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["越南菜", "地下58號舖"],
+        note: "越南菜（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "雞朱寶",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 地下 5號舖",
+        floor: "地下 5 號舖",
+        cuisine: "快餐",
+        price: 52,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式", "地下5號舖"],
+        note: "港式食肆（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "屯利佳餐廳",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 地下 10號舖",
+        floor: "地下 10 號舖",
+        cuisine: "快餐",
+        price: 54,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式茶餐廳", "冰室"],
+        note: "港式茶餐廳／冰室（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "牛蓋",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 地下 55號舖",
+        floor: "地下 55 號舖",
+        cuisine: "日韓",
+        price: 68,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["日本菜烏冬", "丼飯"],
+        note: "日本菜／烏冬（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "壽司達人",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 8A號舖",
+        floor: "1 樓 8A 號舖",
+        cuisine: "日韓",
+        price: 75,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["壽司刺身", "1樓8A號舖"],
+        note: "日本菜／壽司／刺身（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "綠香園",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 59-60號舖",
+        floor: "1 樓 59-60 號舖",
+        cuisine: "快餐",
+        price: 55,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式茶餐廳", "冰室"],
+        note: "港式茶餐廳／冰室（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "雲南小鍋米線 (華都商場)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 38號舖",
+        floor: "1 樓 38 號舖",
+        cuisine: "粉麵",
+        price: 48,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["滇菜米線", "快靚正"],
+        note: "滇菜／米線（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "椰林閣餐廳 (華都商場)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 3樓 9號舖",
+        floor: "3 樓 9 號舖",
+        cuisine: "西式",
+        price: 78,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["多國菜", "港式西餐"],
+        note: "多國菜餐廳（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "必勝客 (華都商場)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 3樓 1A號舖",
+        floor: "3 樓 1A 號舖",
+        cuisine: "西式",
+        price: 72,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["意大利菜薄餅", "Pizza Hut"],
+        note: "意大利菜／薄餅（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "C+廚房",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 地下 50及56號舖",
+        floor: "地下 50 及 56 號舖",
+        cuisine: "快餐",
+        price: 55,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式茶餐廳", "留意營業狀態"],
+        note: "港式茶餐廳（OpenRice 曾顯示「休息中」，去前請核實營業及價錢）"
+      },
+      {
+        name: "珍寶坊",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 1樓 36號舖",
+        floor: "1 樓 36 號舖",
+        cuisine: "其他",
+        price: 42,
+        priceVerified: false,
+        lunchSet: false,
+        dineIn: false,
+        takeaway: true,
+        tags: ["港式小食店", "輕食外賣"],
+        note: "港式小食店（價錢及堂食座位資料待核實）"
+      },
+      {
+        name: "肯德基家鄉雞 (KFC)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 3樓 7D1號舖",
+        floor: "3 樓 7D1 號舖",
+        cuisine: "快餐",
+        price: 49,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["炸雞快餐", "月底救星"],
+        note: "美式快餐（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Böugel Cafè",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都廣場（樓層／鋪號待核實）",
+        floor: "樓層／鋪號待核實",
+        cuisine: "咖啡",
+        price: 68,
+        priceVerified: false,
+        lunchSet: false,
+        dineIn: true,
+        takeaway: true,
+        tags: ["咖啡店", "Bagel輕食"],
+        note: "咖啡店（Google 地圖商家一覽顯示，鋪號及價錢待核實）"
+      },
+      {
+        name: "譚仔雲南米線 (華都花園商場)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都花園商場 3樓 3A1號舖",
+        floor: "3 樓 3A1 號舖",
+        cuisine: "粉麵",
+        price: 49,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["雲南米線", "快靚正"],
+        note: "OpenRice 條目地址標示為「華都花園商場」3樓3A1號舖（價錢待核實）"
+      },
+      {
+        name: "壽司郎 (華都商場)",
+        mall: "華都廣場",
+        address: "新界屯門屯利街1號 華都商場 3樓 2C & 2D號舖",
+        floor: "3 樓 2C & 2D 號舖",
+        cuisine: "日韓",
+        price: 95,
+        priceVerified: false,
+        lunchSet: false,
+        dineIn: true,
+        takeaway: true,
+        tags: ["迴轉壽司", "人氣之選"],
+        note: "迴轉壽司（價錢待核實）"
+      },
+
+      /* ==================== 5. 愛定商場（H.A.N.D.S） ==================== */
+      {
+        name: "譚仔三哥米線 (愛定商場 N 區)",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 N區 2樓 N-207-N-208號舖",
+        floor: "N 區 2 樓 N-207-N-208 號舖",
+        cuisine: "粉麵",
+        price: 49,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["滇菜米線", "快靚正"],
+        note: "滇菜／米線（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "八方庭",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 N區 2樓 N-225號舖",
+        floor: "N 區 2 樓 N-225 號舖",
+        cuisine: "中菜",
+        price: 85,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["粵式點心小菜", "座位多"],
+        note: "粵式點心及小菜，座位約 200 個（價錢待核實）"
+      },
+      {
+        name: "大家樂 (愛定商場 A 區)",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 A區 2樓 A205-A206號舖",
+        floor: "A 區 2 樓 A205-A206 號舖",
+        cuisine: "快餐",
+        price: 48,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式快餐", "月底救星"],
+        note: "港式快餐（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "小胖台灣麵 (Chubby Noodles)",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 A區 1樓 A122號舖",
+        floor: "A 區 1 樓 A122 號舖",
+        cuisine: "粉麵",
+        price: 68,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["台灣菜", "台灣麵"],
+        note: "台灣菜／台灣麵（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "大哥雞飯去骨海南雞 (N 區)",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 N區 1樓 N115-N116號舖",
+        floor: "N 區 1 樓 N115-N116 號舖",
+        cuisine: "東南亞",
+        price: 62,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["海南雞飯", "去骨方便"],
+        note: "海南雞飯專門店（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "回家湘",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 A區 1樓 A124-125號舖",
+        floor: "A 區 1 樓 A124-125 號舖",
+        cuisine: "中菜",
+        price: 75,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["湘菜", "惹味下飯"],
+        note: "湘菜館（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "燒肉時刻",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 A區 地下 A-143號舖",
+        floor: "A 區地下 A-143 號舖",
+        cuisine: "日韓",
+        price: 88,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["一人燒肉", "食肉獸"],
+        note: "燒肉店（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "大寶冰室",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 N區 2樓 N202號舖",
+        floor: "N 區 2 樓 N202 號舖",
+        cuisine: "快餐",
+        price: 56,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["港式冰室", "茶餐廳"],
+        note: "港式冰室（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "Bougel Cafe & Bakery",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 A區 1樓 A-126號舖",
+        floor: "A 區 1 樓 A-126 號舖",
+        cuisine: "咖啡",
+        price: 68,
+        priceVerified: false,
+        lunchSet: false,
+        dineIn: true,
+        takeaway: true,
+        tags: ["咖啡店烘焙", "輕食"],
+        note: "咖啡店／烘焙（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "八方雲集 (愛定商場 H 區)",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 H區 2樓 H-216號舖",
+        floor: "H 區 2 樓 H-216 號舖",
+        cuisine: "中菜",
+        price: 48,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["鍋貼水餃", "月底救星"],
+        note: "鍋貼水餃專門店（價錢及午市套餐資料待核實）"
+      },
+      {
+        name: "八戶屋和食料理",
+        mall: "愛定商場",
+        address: "新界屯門鄉事會路2A號 愛定商場 L0樓",
+        floor: "L0 樓",
+        cuisine: "日韓",
+        price: 78,
+        priceVerified: false,
+        lunchSet: true,
+        dineIn: true,
+        takeaway: true,
+        tags: ["日式餐廳", "和食"],
+        note: "日式餐廳（Google 地圖商家指南顯示，價錢及午市套餐資料待核實）"
+      }
+    ];
+
+    /* 嚴格防護：只保留 5 個指定商場的食肆 */
+    const validRestaurants = restaurants.filter((item) => ALLOWED_MALLS.includes(item.mall));
+
+    /* 搞笑抵死隨機抽籤評語 */
+    const FUNNY_QUOTES = [
+      "老闆今日唔會加你人工，但呢間可以慰藉你心靈：",
+      "唔好再問同事食咩啦，佢哋都係答「隨便」，就食呢間：",
+      "命運嘅輪盤已經轉完，再諗就冇時間排隊喇：",
+      "根據非科學胃部占卜，今日你同呢間最有緣：",
+      "放飯時間分秒必爭，即刻起身行去呢間："
+    ];
+
+    /* 篩選狀態（預設全部） */
+    const STORAGE_KEY = "tm_worker_lunch_filter_v3";
+    let state = {
+      malls: [],
+      cuisines: [],
+      budgets: [],
+      lunchSet: "all",
+      diningMode: "all",
+      sort: "random"
+    };
+
+    let currentFiltered = [];
+    let pickedRestaurant = null;
+    let randomOrderSeed = validRestaurants.map((_, i) => i);
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.malls)) {
+          state.malls = parsed.malls.filter((m) => ALLOWED_MALLS.includes(m));
+        }
+        if (Array.isArray(parsed.cuisines)) {
+          state.cuisines = parsed.cuisines.filter((c) => CUISINE_OPTIONS.includes(c));
+        }
+        if (Array.isArray(parsed.budgets)) {
+          const validIds = BUDGET_OPTIONS.map((b) => b.id);
+          state.budgets = parsed.budgets.filter((b) => validIds.includes(b));
+        }
+        if (["all", "yes"].includes(parsed.lunchSet)) state.lunchSet = parsed.lunchSet;
+        if (["all", "dineIn", "takeaway"].includes(parsed.diningMode)) state.diningMode = parsed.diningMode;
+        if (["random", "priceAsc", "priceDesc", "mall"].includes(parsed.sort)) state.sort = parsed.sort;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function renderChipGroup(containerId, items, selectedArray, onToggle, getLabel = (x) => x, getKey = (x) => x) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "chip-btn";
+      allBtn.textContent = "全部";
+      allBtn.setAttribute("aria-pressed", selectedArray.length === 0 ? "true" : "false");
+      allBtn.addEventListener("click", () => onToggle("ALL"));
+      container.appendChild(allBtn);
+
+      items.forEach((item) => {
+        const key = getKey(item);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn";
+        btn.textContent = getLabel(item);
+        const isSelected = selectedArray.includes(key);
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        btn.addEventListener("click", () => onToggle(key));
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleMultiSelect(arr, value) {
+      if (value === "ALL") return [];
+      return arr.includes(value) ? arr.filter((v) => v !== value) : [...arr, value];
+    }
+
+    function filterRestaurants() {
+      return validRestaurants.filter((r) => {
+        if (state.malls.length > 0 && !state.malls.includes(r.mall)) return false;
+        if (state.cuisines.length > 0 && !state.cuisines.includes(r.cuisine)) return false;
+        if (state.budgets.length > 0) {
+          const budgetMatched = state.budgets.some((bId) => {
+            const rule = BUDGET_OPTIONS.find((b) => b.id === bId);
+            return rule ? rule.match(r.price) : false;
+          });
+          if (!budgetMatched) return false;
+        }
+        if (state.lunchSet === "yes" && !r.lunchSet) return false;
+        const canDineIn = r.dineIn !== false;
+        if (state.diningMode === "dineIn" && !canDineIn) return false;
+        if (state.diningMode === "takeaway" && !r.takeaway) return false;
+        return true;
+      });
+    }
+
+    function sortRestaurants(list) {
+      const copy = [...list];
+      if (state.sort === "priceAsc") {
+        copy.sort((a, b) => a.price - b.price);
+      } else if (state.sort === "priceDesc") {
+        copy.sort((a, b) => b.price - a.price);
+      } else if (state.sort === "mall") {
+        copy.sort((a, b) => ALLOWED_MALLS.indexOf(a.mall) - ALLOWED_MALLS.indexOf(b.mall));
+      } else {
+        copy.sort((a, b) => {
+          const idxA = validRestaurants.indexOf(a);
+          const idxB = validRestaurants.indexOf(b);
+          return randomOrderSeed.indexOf(idxA) - randomOrderSeed.indexOf(idxB);
+        });
+      }
+      return copy;
+    }
+
+    function createCardElement(r, isPicked = false) {
+      const article = document.createElement("article");
+      article.className = "card" + (isPicked ? " is-picked" : "");
+
+      const floorText = r.floor && r.floor.trim() ? `・${r.floor}` : "";
+      const fullAddress = (r.address && r.address.trim()) || MALL_DEFAULT_ADDRESS[r.mall] || r.mall;
+      const canDineIn = r.dineIn !== false;
+      const priceDisplay = r.priceText
+        ? r.priceText
+        : r.priceVerified
+          ? `人均 $${Number(r.price)}`
+          : `約 $${Number(r.price)}（待核實）`;
+
+      const tagsHtml = Array.isArray(r.tags)
+        ? r.tags.map((t) => `<span class="badge badge-tag">#${escapeHtml(t)}</span>`).join("")
+        : "";
+
+      article.innerHTML = `
+        <div>
+          <div class="card-top">
+            <h3 class="card-title">🍽️ ${escapeHtml(r.name)}</h3>
+            <span class="price-tag">${escapeHtml(priceDisplay)}</span>
+          </div>
+          <div class="address-box">
+            <div class="address-mall">🏢 ${escapeHtml(r.mall)}${escapeHtml(floorText)}</div>
+            <div class="address-detail">📍 地址：${escapeHtml(fullAddress)}</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-mall">${escapeHtml(r.mall)}</span>
+            <span class="badge badge-cuisine">${escapeHtml(r.cuisine)}</span>
+            <span class="badge ${r.lunchSet ? "badge-yes" : "badge-no"}">
+              ${r.lunchSet ? "✅ 午市供應（待核實）" : "❌ 非午市主餐"}
+            </span>
+            <span class="badge ${canDineIn ? "badge-yes" : "badge-no"}">
+              ${canDineIn ? "🪑 可堂食" : "🚫 不設堂食"}
+            </span>
+            <span class="badge ${r.takeaway ? "badge-yes" : "badge-no"}">
+              ${r.takeaway ? "🥡 可外賣自取" : "🚫 不設外賣"}
+            </span>
+            ${tagsHtml}
+          </div>
+        </div>
+        <p class="card-note">📝 ${escapeHtml(r.note || "資料待核實")}</p>
+      `;
+      return article;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function closeLuckyModal() {
+      document.getElementById("luckyModal").classList.remove("open");
+    }
+
+    function pickRandomRestaurant() {
+      const luckyBox = document.getElementById("luckyBox");
+      const luckyMsg = document.getElementById("luckyMsg");
+      const luckyCardSlot = document.getElementById("luckyCardSlot");
+      const rerollBtn = document.getElementById("rerollBtn");
+
+      const modal = document.getElementById("luckyModal");
+      const modalMsg = document.getElementById("modalMsg");
+      const modalCardSlot = document.getElementById("modalCardSlot");
+      const modalRerollBtn = document.getElementById("modalRerollBtn");
+
+      if (currentFiltered.length === 0) {
+        pickedRestaurant = null;
+        const warnText = "⚠️ 目前篩選條件太嚴格，一間都冇！請先放寬篩選條件再抽。";
+
+        luckyBox.classList.add("show");
+        luckyMsg.textContent = warnText;
+        luckyCardSlot.innerHTML = "";
+        rerollBtn.style.display = "none";
+
+        modalMsg.textContent = warnText;
+        modalCardSlot.innerHTML = "";
+        modalRerollBtn.style.display = "none";
+        modal.classList.add("open");
+        return;
+      }
+
+      let pool = currentFiltered;
+      if (currentFiltered.length > 1 && pickedRestaurant) {
+        pool = currentFiltered.filter((item) => item !== pickedRestaurant);
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      pickedRestaurant = chosen;
+
+      const quote = FUNNY_QUOTES[Math.floor(Math.random() * FUNNY_QUOTES.length)];
+
+      luckyMsg.textContent = quote;
+      luckyCardSlot.innerHTML = "";
+      luckyCardSlot.appendChild(createCardElement(chosen, true));
+      rerollBtn.style.display = "inline-block";
+      luckyBox.classList.add("show");
+
+      modalMsg.textContent = quote;
+      modalCardSlot.innerHTML = "";
+      modalCardSlot.appendChild(createCardElement(chosen, true));
+      modalRerollBtn.style.display = "inline-block";
+      modal.classList.add("open");
+
+      renderResultsList();
+    }
+
+    function renderAll() {
+      renderChipGroup("mallChips", ALLOWED_MALLS, state.malls, (val) => {
+        state.malls = toggleMultiSelect(state.malls, val);
+        pickedRestaurant = null;
+        document.getElementById("luckyBox").classList.remove("show");
+        saveState();
+        renderAll();
+      });
+
+      renderChipGroup("cuisineChips", CUISINE_OPTIONS, state.cuisines, (val) => {
+        state.cuisines = toggleMultiSelect(state.cuisines, val);
+        pickedRestaurant = null;
+        document.getElementById("luckyBox").classList.remove("show");
+        saveState();
+        renderAll();
+      });
+
+      renderChipGroup(
+        "budgetChips",
+        BUDGET_OPTIONS,
+        state.budgets,
+        (val) => {
+          state.budgets = toggleMultiSelect(state.budgets, val);
+          pickedRestaurant = null;
+          document.getElementById("luckyBox").classList.remove("show");
+          saveState();
+          renderAll();
+        },
+        (b) => b.label,
+        (b) => b.id
+      );
+
+      document.getElementById("lunchSetSelect").value = state.lunchSet;
+      document.getElementById("diningModeSelect").value = state.diningMode;
+      document.getElementById("sortSelect").value = state.sort;
+
+      const filtered = filterRestaurants();
+      currentFiltered = sortRestaurants(filtered);
+      renderResultsList();
+    }
+
+    function renderResultsList() {
+      const grid = document.getElementById("resultsGrid");
+      const countEl = document.getElementById("resultCount");
+      countEl.textContent = `找到 ${currentFiltered.length} 間符合條件食肆`;
+      grid.innerHTML = "";
+
+      if (currentFiltered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.style.gridColumn = "1 / -1";
+        empty.innerHTML = `
+          <h2>😵 搵唔到符合條件嘅食肆！</h2>
+          <p>要求太高會餓親自己㗎，試下放寬商場、菜式或者預算啦。</p>
+          <button type="button" class="action-btn btn-reset" id="emptyResetBtn" style="padding: 0 24px;">🔄 重設所有篩選</button>
+        `;
+        grid.appendChild(empty);
+        document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
+        return;
+      }
+
+      currentFiltered.forEach((item) => {
+        const isPicked = item === pickedRestaurant;
+        grid.appendChild(createCardElement(item, isPicked));
+      });
+    }
+
+    function resetFilters() {
+      state = {
+        malls: [],
+        cuisines: [],
+        budgets: [],
+        lunchSet: "all",
+        diningMode: "all",
+        sort: "random"
+      };
+      pickedRestaurant = null;
+      randomOrderSeed = [...randomOrderSeed].sort(() => Math.random() - 0.5);
+      document.getElementById("luckyBox").classList.remove("show");
+      closeLuckyModal();
+      saveState();
+      renderAll();
+    }
+
+    function init() {
+      loadSavedState();
+      randomOrderSeed.sort(() => Math.random() - 0.5);
+
+      document.getElementById("lunchSetSelect").addEventListener("change", (e) => {
+        state.lunchSet = e.target.value;
+        pickedRestaurant = null;
+        document.getElementById("luckyBox").classList.remove("show");
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("diningModeSelect").addEventListener("change", (e) => {
+        state.diningMode = e.target.value;
+        pickedRestaurant = null;
+        document.getElementById("luckyBox").classList.remove("show");
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        if (state.sort === "random") {
+          randomOrderSeed.sort(() => Math.random() - 0.5);
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("randomBtn").addEventListener("click", pickRandomRestaurant);
+      document.getElementById("rerollBtn").addEventListener("click", pickRandomRestaurant);
+      document.getElementById("modalRerollBtn").addEventListener("click", pickRandomRestaurant);
+      document.getElementById("resetBtn").addEventListener("click", resetFilters);
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeLuckyModal);
+      document.getElementById("modalOkBtn").addEventListener("click", closeLuckyModal);
+      document.getElementById("luckyModal").addEventListener("click", (e) => {
+        if (e.target.id === "luckyModal") closeLuckyModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLuckyModal();
+      });
+
+      renderAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
